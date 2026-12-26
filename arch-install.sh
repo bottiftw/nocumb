@@ -284,8 +284,9 @@ configure_user "$ADMIN_USER"
 configure_user "$STANDARD_USER"
 
 # --- Serviços -----------------------------------------------------------------
+# --- Serviços -----------------------------------------------------------------
 systemctl enable NetworkManager.service bluetooth.service cronie.service \
-                fstrim.timer accountsservice.service greetd.service \
+                fstrim.timer accounts-daemon.service greetd.service \
                 systemd-timesyncd.service systemd-boot-update.service paccache.timer
 
 echo "==> Configuração interna concluída."
