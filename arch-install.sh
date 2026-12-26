@@ -171,10 +171,9 @@ COMPRESSION="zstd"
 EOF
 
 # --- Compila os módulos NVIDIA (open kernel modules) para AMBOS os kernels ----
-NV_VER="$(pacman -Q nvidia-open-dkms | awk '{print $2}' | sed 's/-[0-9]*$//')"
 for KVER in $(find /usr/lib/modules -maxdepth 1 -mindepth 1 -type d -printf '%f\n'); do
-    echo "==> Compilando nvidia-open ${NV_VER} para ${KVER}..."
-    dkms install --force -m nvidia-open -v "$NV_VER" -k "$KVER"
+    echo "==> Compilando módulos DKMS para ${KVER}..."
+    dkms autoinstall -k "$KVER"
 done
 
 mkinitcpio -P
