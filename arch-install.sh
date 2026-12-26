@@ -91,7 +91,6 @@ mkdir -p /mnt/home /mnt/boot
 mount -o "subvol=@home,$BTRFS_OPTS" "$ROOT" /mnt/home
 mount "$ESP" /mnt/boot
 
-genfstab -U /mnt > /mnt/etc/fstab
 ROOT_UUID="$(blkid -s UUID -o value "$ROOT")"
 readonly ROOT_UUID
 
@@ -109,6 +108,8 @@ pacstrap -K /mnt \
   pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber gst-plugin-pipewire \
   sound-theme-freedesktop noto-fonts noto-fonts-emoji brightnessctl power-profiles-daemon \
   firefox kitty steam mangohud lib32-mangohud gamemode lib32-gamemode
+
+genfstab -U /mnt >> /mnt/etc/fstab
 
 # ------------------------------------------------------------------------------
 # Configuração dentro do sistema instalado
