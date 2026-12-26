@@ -40,12 +40,12 @@ loadkeys "$KEYMAP"
 info "Disco de destino:"
 lsblk -d -o NAME,SIZE,MODEL,TYPE "$DISK"
 printf '\n\033[1;31mATENÇÃO: %s será APAGADO COMPLETAMENTE (sem dual-boot).\033[0m\n' "$DISK"
-read -rp "Digite FORMAT para confirmar: " CONFIRM
+read -rp "Digite FORMAT para confirmar: " CONFIRM </dev/tty
 [[ "$CONFIRM" == "FORMAT" ]] || die "Abortado pelo usuário."
 
-read -rsp "Senha para $ADMIN_USER (administrador / sudo): " PASS_ADMIN; echo
+read -rsp "Senha para $ADMIN_USER (administrador / sudo): " PASS_ADMIN </dev/tty; echo
 [[ -n "$PASS_ADMIN" ]] || die "Senha de $ADMIN_USER não pode ser vazia."
-read -rsp "Senha para $STANDARD_USER (usuário padrão, sem sudo): " PASS_STD; echo
+read -rsp "Senha para $STANDARD_USER (usuário padrão, sem sudo): " PASS_STD </dev/tty; echo
 [[ -n "$PASS_STD" ]] || die "Senha de $STANDARD_USER não pode ser vazia."
 
 # ------------------------------------------------------------------------------
