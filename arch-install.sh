@@ -274,10 +274,12 @@ noctalia-greeter passwordless-sync enable "$ADMIN_USER" || true
 configure_user() {
     local u="$1" home
     home="$(getent passwd "$u" | cut -d: -f6)"
-    install -d -o "$u" -g "$u" "$home/.config/umbriel"
+    install -d -o "$u" -g "$u" -m 755 "$home/.config"
+    install -d -o "$u" -g "$u" -m 755 "$home/.config/umbriel"
     install -o "$u" -g "$u" -m 644 /usr/share/umbriel/config.toml "$home/.config/umbriel/config.toml"
     sed -i 's/^# autostart = \["noctalia", "kitty"\]/autostart = ["noctalia"]/' \
         "$home/.config/umbriel/config.toml"
+    chown -R "$u:$u" "$home/.config" "$home/.cache" "$home/.local" 2>/dev/null || true
     su -s /bin/sh "$u" -c 'xdg-user-dirs-update' || true
 }
 configure_user "$ADMIN_USER"
